@@ -1,0 +1,22 @@
+/* Both layers occupy the existing artwork box: loading never changes layout. */
+.hero-surface .has-hero-video .hero-buddy {
+  animation: none;
+}
+.hero-surface .hero-video {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: transparent;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  mask-image: radial-gradient(ellipse 69% 69% at 50% 50%, black 65%, transparent 100%);
+}
+.hero-video-ready .hero-video { opacity: 1; }
+.hero-video-ready .hero-buddy { visibility: hidden; }
+.motion-off .hero-video { opacity: 0; }
+.motion-off .has-hero-video .hero-buddy { visibility: visible; }
